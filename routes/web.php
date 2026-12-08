@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ArmadaController;
 use App\Http\Controllers\AuthController;
+<<<<<<< HEAD
 use App\Http\Controllers\BengkelBookingController;
 use App\Http\Controllers\BengkelController;
 use App\Http\Controllers\DashboardController;
@@ -28,12 +29,30 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])
         ->middleware('throttle:20,1') // Batasi maks 20 percobaan login per menit (Modul 4)
+=======
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return redirect()->route('armada.index');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Authentication (hanya untuk tamu / belum login)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1') // maks. 5 percobaan login per menit
+>>>>>>> a836a352de8defeed1fa590fba9b3426f06cad7d
         ->name('login.proses');
 
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.proses');
 });
 
+<<<<<<< HEAD
 // ======================================================
 // 2. Middleware auth (Wajib login untuk seluruh fitur)
 // ======================================================
@@ -45,12 +64,27 @@ Route::middleware('auth')->group(function () {
 
     // --- MODUL 1: ARMADA KENDARAAN ---
     Route::get('/armada', [ArmadaController::class, 'index'])->name('armada.index');
+=======
+/*
+|--------------------------------------------------------------------------
+| Area yang wajib login
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Semua role (admin, petugas, pelanggan): lihat katalog armada
+    Route::get('/armada', [ArmadaController::class, 'index'])->name('armada.index');
+
+    // Admin & petugas: tambah dan ubah armada
+>>>>>>> a836a352de8defeed1fa590fba9b3426f06cad7d
     Route::middleware('role:admin,petugas')->group(function () {
         Route::get('/armada/create', [ArmadaController::class, 'create'])->name('armada.create');
         Route::post('/armada', [ArmadaController::class, 'store'])->name('armada.store');
         Route::get('/armada/{armada}/edit', [ArmadaController::class, 'edit'])->name('armada.edit');
         Route::put('/armada/{armada}', [ArmadaController::class, 'update'])->name('armada.update');
     });
+<<<<<<< HEAD
     Route::delete('/armada/{armada}', [ArmadaController::class, 'destroy'])
         ->middleware('role:admin')
         ->name('armada.destroy');
@@ -119,4 +153,11 @@ Route::middleware('auth')->group(function () {
         Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
         Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
     });
+=======
+
+    // Admin saja: hapus armada
+    Route::delete('/armada/{armada}', [ArmadaController::class, 'destroy'])
+        ->middleware('role:admin')
+        ->name('armada.destroy');
+>>>>>>> a836a352de8defeed1fa590fba9b3426f06cad7d
 });

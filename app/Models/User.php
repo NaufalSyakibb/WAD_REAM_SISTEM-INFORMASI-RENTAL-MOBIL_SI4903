@@ -2,12 +2,18 @@
 
 namespace App\Models;
 
+<<<<<<< HEAD
+=======
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Database\Factories\UserFactory;
+>>>>>>> a836a352de8defeed1fa590fba9b3426f06cad7d
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
+<<<<<<< HEAD
     use HasFactory, Notifiable;
 
     // Daftar role yang tersedia di sistem
@@ -17,17 +23,44 @@ class User extends Authenticatable
 
     // Kolom yang boleh diisi lewat create() / update()
     // Kolom 'role' sengaja tidak masuk fillable agar aman dari form register
+=======
+    /** @use HasFactory<UserFactory> */
+    use HasFactory, Notifiable;
+
+    public const ROLE_ADMIN     = 'admin';
+    public const ROLE_PETUGAS   = 'petugas';
+    public const ROLE_PELANGGAN = 'pelanggan';
+
+    /**
+     * Sengaja TIDAK memasukkan 'role' ke $fillable supaya role tidak bisa
+     * diubah lewat request (mass assignment). Role selalu di-set eksplisit.
+     *
+     * @var list<string>
+     */
+>>>>>>> a836a352de8defeed1fa590fba9b3426f06cad7d
     protected $fillable = [
         'name',
         'email',
         'password',
     ];
 
+<<<<<<< HEAD
+=======
+    /**
+     * @var list<string>
+     */
+>>>>>>> a836a352de8defeed1fa590fba9b3426f06cad7d
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
+<<<<<<< HEAD
+=======
+    /**
+     * @return array<string, string>
+     */
+>>>>>>> a836a352de8defeed1fa590fba9b3426f06cad7d
     protected function casts(): array
     {
         return [
@@ -36,6 +69,7 @@ class User extends Authenticatable
         ];
     }
 
+<<<<<<< HEAD
     // Relasi: satu user dapat memiliki banyak pemesanan sewa
     public function bookings()
     {
@@ -82,5 +116,25 @@ class User extends Authenticatable
         $nomor = (($this->id - 1) % 7) + 1;
 
         return asset('image/avatars/avatar-' . $nomor . '.jpg');
+=======
+    public function hasRole(string ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function isPetugas(): bool
+    {
+        return $this->role === self::ROLE_PETUGAS;
+    }
+
+    public function isPelanggan(): bool
+    {
+        return $this->role === self::ROLE_PELANGGAN;
+>>>>>>> a836a352de8defeed1fa590fba9b3426f06cad7d
     }
 }

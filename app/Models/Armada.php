@@ -1,5 +1,8 @@
 <?php
+<<<<<<< HEAD
 
+=======
+>>>>>>> a836a352de8defeed1fa590fba9b3426f06cad7d
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -8,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 class Armada extends Model
 {
     use HasFactory;
+<<<<<<< HEAD
 
     protected $table = 'armadas';
 
@@ -41,3 +45,8 @@ class Armada extends Model
         return asset('image/mobil2.png');
     }
 }
+=======
+    
+    protected $guarded = [];
+}
+>>>>>>> a836a352de8defeed1fa590fba9b3426f06cad7d
